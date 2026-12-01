@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/base/reset.css">
+    <link rel="stylesheet" href="/styles/base/variables.css">
+    <link rel="stylesheet" href="/styles/base/font.css">
+    <link rel="stylesheet" href="/styles/base/style-default.css">
+    <link rel="stylesheet" href="/src/shared/styles/header.css">
+    <link rel="stylesheet" href="/src/features/search/styles/result.css">
+    <link rel="stylesheet" href="/src/shared/styles/navScroll.css">
+    <link rel="stylesheet" href="/styles/pages/payments.css">
+    <link rel="stylesheet" href="/styles/components/info-movie-reservation.css">
+    <link rel="stylesheet" href="/src/shared/styles/step-reservation.css">
+    <link rel="stylesheet" href="/styles/components/info-reserve.css">
+    <link rel="stylesheet" href="/src/shared/styles/footer.css">
+    <link rel="shortcut icon" href="/assets/images/logo/Vector.svg" type="svg">
+    <script src="/src/utils/helpers/icons.js"></script>
+    <title>پرداخت</title>
+</head>
+
+<body>
+    <div id="scroll"></div>
+    <div class="overlay"></div>
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+
+    <header id="header"></header>
+
+    <div id="menu"></div>
+    <div id="search"></div>
+
+    <div class="back-image"></div>
+    <div class="payments container">
+        <div class="info-selection__payment-step">
+            <div class="steps">
+                <div class="step seat">
+                    <div class="step__wrapper">
+                        <label>صندلی</label>
+                        <span class="circle active"></span>
+                    </div>
+                    <span class="line active"></span>
+                </div>
+                <div class="step payment">
+                    <div class="step__wrapper">
+                        <label>پرداخت</label>
+                        <span class="circle active"></span>
+                    </div>
+                    <span class="line active"></span>
+                </div>
+                <div class="step ticket">
+                    <div class="step__wrapper">
+                        <label>بلیط</label>
+                        <span class="circle"></span>
+                    </div>
+                    <span class="line"></span>
+                </div>
+                <div class="step finish">
+                    <div class="step__wrapper">
+                        <label>پایان</label>
+                        <span class="circle"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-ticket-selection">
+            <section class="info-ticket">
+                <div class="info-movie">
+                    <h2 class="info-movie__title"></h2>
+                    <div class="info-movie__time-score">
+                        <span class="info-movie__time"></span>
+                        <div class="info-movie__score">
+                            <span class="info-movie__score-number"></span>
+                            <svg>
+                                <use href="#icon-star"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="info-movie__image">
+                        <img src="" alt="" class="image-poster">
+                    </div>
+                </div>
+
+                <div class="info-cinema">
+                    <div class="info-ticket__cinema">
+                        <span class="cinema-name"></span>
+                        <a href="#" class="cinema-address"></a>
+                    </div>
+                </div>
+
+                <div class="info-reserve">
+                    <div class="info-reserve__wrapper">
+                        <div class="info-date">
+                            <div class="date">
+                                <span class="date__title">
+                                    <svg class="icon-calendar">
+                                        <use href="#icon-calendar"></use>
+                                    </svg>
+                                    <span>تاریخ</span>
+                                </span>
+                                <span class="date__info"></span>
+                            </div>
+                            <div class="time">
+                                <span class="time__title">
+                                    <svg class="icon-clock">
+                                        <use href="#icon-clock2"></use>
+                                    </svg>
+                                    <span>ساعت</span>
+                                </span>
+                                <span class="time__info"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="payment__wrapper">
+                <div class="payment__timer">
+                    <span>00:00</span>
+                </div>
+                <div class="payment__content">
+                    <!-- Payment Methods -->
+                    <div class="payment__form">
+                        <!-- Card Form -->
+                        <form class="payment__card-form">
+                            <div class="payment__field">
+                                <label class="payment__field-label">
+                                    شماره کارت
+                                </label>
+                                <div class="payment__input-wrapper">
+                                    <input id="card-number" class="payment__input" type="tel" inputmode="numeric"
+                                        pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="16"
+                                        placeholder="xxxx xxxx xxxx xxxx" required>
+                                </div>
+                                <p class="message-validate"></p>
+                            </div>
+                            <div class="payment__row">
+                                <div class="payment__field">
+                                    <label class="payment__field-label">
+                                        ماه انقضا
+                                    </label>
+                                    <div class="payment__input-wrapper">
+                                        <input id="expiry-month" class="payment__input" type="number" maxlength="2"
+                                            placeholder="05">
+                                    </div>
+                                    <p class="message-validate"></p>
+                                </div>
+                                <div class="payment__field">
+                                    <label class="payment__field-label">
+                                        سال انقضا
+                                    </label>
+                                    <div class="payment__input-wrapper">
+                                        <input id="expiry-year" class="payment__input" type="number" maxlength="2"
+                                            placeholder="05">
+                                    </div>
+                                    <p class="message-validate"></p>
+                                </div>
+                            </div>
+                            <div class="payment__field">
+                                <label class="payment__field-label">
+                                    CVV2
+                                </label>
+                                <div class="payment__input-wrapper">
+                                    <input id="card-cvv2" class="payment__input" type="password" maxlength="4" placeholder="1234">
+                                </div>
+                                <p class="message-validate"></p>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Order Summary -->
+                    <aside class="payment__summary">
+                        <h2 class="payment__summary-title">
+                            جزئیات سفارش
+                        </h2>
+                        <div class="payment__summary-section">
+                            <div class="payment__summary-item"></div>
+                            <p class="payment__seats">
+                                <span>صندلی‌ها:</span>
+                                <span class="payment__seats-number"></span>
+                            </p>
+                        </div>
+                        <div class="payment__total">
+                            <span class="payment__total-label">
+                                جمع کل:
+                            </span>
+                            <span class="payment__total-price"></span>
+                        </div>
+                        <button class="payment__submit-btn">
+                            پرداخت
+                        </button>
+                    </aside>
+
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script type="module" src="/src/pages/payments.js"></script>
+    <script type="module" src="/src/app.js"></script>
+
+</body>
+
+</html>

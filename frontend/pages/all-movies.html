@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/base/reset.css">
+    <link rel="stylesheet" href="/styles/base/variables.css">
+    <link rel="stylesheet" href="/styles/base/font.css">
+    <link rel="stylesheet" href="/styles/base/style-default.css">
+    <link rel="stylesheet" href="/src/shared/styles/header.css">
+    <link rel="stylesheet" href="/src/features/search/styles/result.css">
+    <link rel="stylesheet" href="/src/shared/styles/navScroll.css">
+    <link rel="stylesheet" href="/styles/pages/all-movies.css">
+    <link rel="stylesheet" href="/src/features/movie/styles/movieCard.css">
+    <link rel="stylesheet" href="/src/shared/styles/footer.css">
+    <link rel="shortcut icon" href="/assets/images/logo/Vector.svg" type="svg">
+    <script src="/src/utils/helpers/icons.js"></script>
+    <title>همه فیلم ها</title>
+</head>
+
+<body>
+    <div id="scroll"></div>
+    <div class="overlay"></div>
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+    <header id="header"></header>
+
+    <div id="menu"></div>
+    <div id="search"></div>
+
+    <section class="all-movies container">
+        <div class="now-in-cinema__boxes"></div>
+    </section>
+
+    <footer id="footer" class="container">
+    </footer>
+
+    <script src="/src/pages/all-movies.js" type="module"></script>
+    <script src="/src/app.js" type="module"></script>
+
+</body>
+
+</html>

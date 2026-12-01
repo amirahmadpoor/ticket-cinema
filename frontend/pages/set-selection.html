@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/base/reset.css">
+    <link rel="stylesheet" href="/styles/base/variables.css">
+    <link rel="stylesheet" href="/styles/base/font.css">
+    <link rel="stylesheet" href="/styles/base/style-default.css">
+    <link rel="stylesheet" href="/src/shared/styles/header.css">
+    <link rel="stylesheet" href="/src/features/search/styles/result.css">
+    <link rel="stylesheet" href="/src/shared/styles/navScroll.css">
+    <link rel="stylesheet" href="/styles/pages/set-selection.css">
+    <link rel="stylesheet" href="/src/features/booking/styles/seat.css">
+    <link rel="stylesheet" href="/styles/components/info-movie-reservation.css">
+    <link rel="stylesheet" href="/src/shared/styles/step-reservation.css">
+    <link rel="stylesheet" href="/styles/components/info-reserve.css">
+    <link rel="stylesheet" href="/src/shared/styles/toast.css">
+    <link rel="stylesheet" href="/src/shared/styles/footer.css">
+    <link rel="shortcut icon" href="/assets/images/logo/Vector.svg" type="svg">
+    <script src="/src/utils/helpers/icons.js"></script>
+    <title>انتخاب صندلی | تیکتور</title>
+</head>
+
+<body>
+    <div id="scroll"></div>
+    <div class="overlay"></div>
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+
+    <header id="header"></header>
+
+    <div id="menu"></div>
+    <div id="search"></div>
+
+    <div class="back-image"></div>
+    <div class="booking container">
+        <div class="info-selection__booking-step">
+            <div class="steps">
+                <div class="step seat">
+                    <div class="step__wrapper">
+                        <label>صندلی</label>
+                        <span class="circle active"></span>
+                    </div>
+                    <span class="line active"></span>
+                </div>
+                <div class="step payment">
+                    <div class="step__wrapper">
+                        <label>پرداخت</label>
+                        <span class="circle"></span>
+                    </div>
+                    <span class="line"></span>
+                </div>
+                <div class="step ticket">
+                    <div class="step__wrapper">
+                        <label>بلیط</label>
+                        <span class="circle"></span>
+                    </div>
+                    <span class="line"></span>
+                </div>
+                <div class="step finish">
+                    <div class="step__wrapper">
+                        <label>پایان</label>
+                        <span class="circle"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-ticket-selection">
+            <section class="info-ticket">
+                <div class="info-movie">
+                    <h2 class="info-movie__title"></h2>
+                    <div class="info-movie__time-score">
+                        <span class="info-movie__time"></span>
+                        <div class="info-movie__score">
+                            <span class="info-movie__score-number"></span>
+                            <svg>
+                                <use href="#icon-star"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="info-movie__image">
+                        <img src="" alt="" class="image-poster">
+                    </div>
+                </div>
+
+                <div class="info-cinema">
+                    <div class="info-ticket__cinema">
+                        <span class="cinema-name"></span>
+                        <a href="#" class="cinema-address"></a>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <section class="info-selection">
+                <div class="info-selection__stage">
+                    <div class="stage">
+                        <div class="stage__screen">
+                            <svg>
+                                <use href="#shape-screen"></use>
+                            </svg>
+                        </div>
+                        <div class="stage__seats">
+                            <div class="seats">
+                            </div>
+
+                            <div class="seats-count">
+                                <div class="counter">
+                                    <svg class="selected">
+                                        <use href="#icon-chair"></use>
+                                    </svg>
+                                    <div class="seats-counter">
+                                        <span class="amount">0</span>
+                                        <label for="">صندلی انتخاب شده</label>
+                                    </div>
+                                </div>
+                                <div class="seats-position">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stage__seats-guide">
+                            <div class="guide">
+                                <svg class="available">
+                                    <use href="#icon-chair"></use>
+                                </svg>
+                                <span>موجود</span>
+                            </div>
+                            <div class="guide">
+                                <svg class="reserved">
+                                    <use href="#icon-chair"></use>
+                                </svg>
+                                <span>رزرو شده</span>
+                            </div>
+                            <div class="guide">
+                                <svg class="selected">
+                                    <use href="#icon-chair"></use>
+                                </svg>
+                                <span>انتخاب شده</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="state-seats">
+                        <div class="state-seats__title">وضعیت</div>
+                        <div class="state-seats__counter-ticket">
+                            <div class="count-seats">
+                                <span class="count-seats__title">تعداد صندلی</span>
+                                <span class="count-seats__counter">0</span>
+                            </div>
+                        </div>
+                        <div class="state-seats__total">
+                            <span class="total-title">جمع کل:</span>
+                            <span class="total-price">0 تومان</span>
+                        </div>
+                        <div class="state-seats__buttons">
+                            <a href="#" class="state-seats__add-cart">ثبت بلیط</a>
+                            <div class="state-seats__btn-cancel">لغو</div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script type="module" src="/src/pages/select-seat.js"></script>
+    <script type="module" src="/src/app.js"></script>
+
+</body>
+
+</html>

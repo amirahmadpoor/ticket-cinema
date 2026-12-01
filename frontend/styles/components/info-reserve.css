@@ -1,0 +1,47 @@
+.info-reserve__wrapper {
+    font-size: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+.info-date {
+    display: flex;
+    align-items: center;
+    gap: 4.0rem;
+}
+
+.date,
+.time {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.date__title,
+.time__title {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.date__info,
+.time__info {
+    padding: 0.8rem;
+}
+
+.date__info,
+.time__info {
+    border: 1px solid var(--border-primary);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-calendar,
+.icon-clock,
+.icon-seat {
+    width: 1.6rem;
+    height: 1.6rem;
+}

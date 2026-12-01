@@ -1,0 +1,169 @@
+.header-dashboard {
+    width: 100%;
+    height: 7rem;
+    border-bottom: 1px solid var(--border-primary);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.icon-menu {
+    width: 3rem;
+    height: 3rem;
+}
+
+.dashboard {
+    display: flex;
+    line-height: 1.7;
+    margin-top: 5rem;
+}
+
+.sidebar {
+    position: sticky;
+    top: 5rem;
+    max-width: 39.4rem;
+    width: 100%;
+    height: 60rem;
+    background-color: var(--bg-black);
+    z-index: 999;
+    transition: 260ms;
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+.sidebar__profile {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+}
+
+.sidebar__avatar {
+    width: 10rem;
+    height: 10rem;
+    background-color: #5e5e5e;
+}
+
+.sidebar__userinfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar__name {
+    font-size: 1.4rem;
+}
+
+.sidebar__email {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+}
+
+.sidebar__nav {
+    margin-top: 4.2rem;
+}
+
+.sidebar__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3.2rem;
+    gap: 3.2rem;
+}
+
+.sidebar__item {
+    max-width: 18.6rem;
+    width: 100%;
+    height: 4.0rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 220ms;
+    padding: 0 1rem;
+}
+
+.sidebar__item:hover {
+    background-color: #272727;
+    border-radius: 4px;
+}
+
+.sidebar__item--active {
+    color: var(--color-primary);
+}
+
+.sidebar__link,
+.sidebar__item>svg {
+    color: inherit;
+}
+
+.main {
+    max-width: 96.2rem;
+    width: 100%;
+}
+
+
+.cards {
+    margin-top: 3.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    width: 100%;
+}
+
+.cards__item {
+    width: 100%;
+    background-color: var(--bg-card);
+    padding: 2.4rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-primary);
+    display: flex;
+    justify-content: space-between;
+}
+
+.cards__info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.cards__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cards__title svg {
+    color: var(--color-primary);
+}
+
+.cards__desc {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.cards__action {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg-black);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 97;
+}
+
+.overlay.active {
+    opacity: var(--overlay-opacity);
+    visibility: visible;
+}
+
+@media screen and (max-width:768px) {
+    .sidebar {
+        position: fixed;
+        right: -39.4rem;
+        height: 100%;
+    }
+}

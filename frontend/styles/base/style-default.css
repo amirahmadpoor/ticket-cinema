@@ -1,0 +1,81 @@
+@import './variables.css';
+
+html {
+    font-size: 10px;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    font-family: 'vazir';
+    font-size: 1.6rem;
+    position: relative;
+    /* height: 100vh; */
+}
+
+svg {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+a {
+    color: var(--text-primary);
+}
+
+section {
+    opacity: 0;
+    animation: loadPage 360ms 120ms linear forwards;
+}
+
+@keyframes loadPage {
+    100% {
+        opacity: 1;
+    }
+}
+
+
+.container {
+    max-width: 123.2rem;
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 0 1.6rem;
+}
+
+.loading {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-black);
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 400ms ease;
+}
+
+.loading.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader {
+    width: 50px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(farthest-side, var(--color-primary) 94%, transparent) top/8px 8px no-repeat,
+        conic-gradient(transparent 30%, var(--color-primary));
+
+    -webkit-mask:
+        radial-gradient(farthest-side, transparent calc(100% - 8px), var(--bg-black) 0);
+    animation: l13 1s infinite linear;
+}
+
+@keyframes l13 {
+    100% {
+        transform: rotate(1turn)
+    }
+}

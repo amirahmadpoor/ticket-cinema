@@ -1,0 +1,109 @@
+.payment-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-black);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    transition: 260ms;
+    direction: rtl;
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+}
+
+.payment-card:hover {
+    transform: translateY(-4px);
+}
+
+.payment-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 2rem 1.2rem;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.payment-card__title {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.payment-card__status {
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+}
+
+.payment-card__status--completed {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+}
+
+.payment-card__status--pending {
+    background-color: rgba(243, 156, 18, 0.15);
+    color: #f39c12;
+}
+
+.payment-card__status--failed {
+    background-color: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+}
+
+.payment-card__meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.4rem;
+    padding: 1.6rem 2rem;
+    flex-wrap: wrap;
+}
+
+.payment-card__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.payment-card__meta-label {
+    font-size: 1.2rem;
+    opacity: 0.65;
+}
+
+.payment-card__meta-value {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.payment-card__price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    border-top: 1px solid var(--border-primary);
+    margin-top: auto;
+}
+
+.payment-card__price-label {
+    font-size: 1.4rem;
+}
+
+.payment-card__price-value {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+    .payment-card__meta {
+        gap: 1.6rem;
+    }
+
+    .payment-card__title {
+        font-size: 1.5rem;
+    }
+
+    .payment-card__price-value {
+        font-size: 1.5rem;
+    }
+}

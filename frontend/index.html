@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles/base/reset.css">
+    <link rel="stylesheet" href="/styles/base/variables.css">
+    <link rel="stylesheet" href="/styles/base/font.css">
+    <link rel="stylesheet" href="/styles/base/style-default.css">
+    <link rel="stylesheet" href="/src/features/search/styles/result.css">
+    <link rel="stylesheet" href="/styles/animations/animation-loaded-elem.css">
+    <link rel="stylesheet" href="/src/shared/styles/header.css">
+    <link rel="stylesheet" href="/src/shared/styles/navScroll.css">
+    <link rel="stylesheet" href="/styles/pages/style.css">
+    <link rel="stylesheet" href="/src/features/movie/styles/movieCard.css">
+    <link rel="stylesheet" href="/src/shared/styles/toast.css">
+    <link rel="stylesheet" href="/src/shared/styles/footer.css">
+    <link rel="shortcut icon" href="/assets/images/logo/Vector.svg" type="svg">
+    <script src="/src/utils/helpers/icons.js"></script>
+    <title>Ticketor | رزرو بلیط سینما</title>
+</head>
+<body>
+    <div id="scroll"></div>
+    <div class="overlay"></div>
+    <div class="overlay-modal"></div>
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+
+    <div class="btn-modal">
+        <svg>
+            <use href="#icon-massage"></use>
+        </svg>
+    </div>
+
+    <div class="toast-notification">
+        <div class="toast-notification__text"></div>
+        <div class="toast-notification__timer"></div>
+    </div>
+
+    <div class="modal">
+        <h2 class="modal__title">فرم درخواست مشاوره</h2>
+        <form action="" class="form-consultation">
+            <div class="wrapper-input">
+                <input type="text" class="input" name="name" placeholder="نام">
+                <label for="name" class="input-massage"></label>
+            </div>
+            <div class="wrapper-input">
+                <input type="text" class="input" name="topic" placeholder="موضوع مشاوره">
+                <label for="topic" class="input-massage"></label>
+            </div>
+            <div class="wrapper-input">
+                <input type="tel" class="input" name="phone" placeholder="تلفن همراه">
+                <label for="phone" class="input-massage"></label>
+            </div>
+            <button type="button" class="form-consultation__submit">درخواست مشاوره</button>
+            <span href="" class="form-consultation__again">درخواست مجدد</span>
+        </form>
+    </div>
+
+    <header id="header"></header>
+
+    <div id="menu"></div>
+    <div id="search"></div>
+
+
+
+    <section class="background-img">
+        <!--تبلیغات-->
+        <div class="wrapper-content">
+            <div class="advert">
+                <h2 class="advert__title"></h2>
+                <p class="advert__text"></p>
+                <div class="advert__btn">
+                    <a href="pages/all-movies.html" class="advert__btn-explore">
+                        <span>جستجو فیلم</span>
+                        <svg style="transform: rotate(180deg)" ;>
+                            <use href="#arrow-left"></use>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="statistics">
+                <div class="statistics__wrapper">
+                    <span class="statistics__movie"></span>
+                    <span class="statistics__text">فیلم‌های موجود</span>
+                </div>
+                <div class="statistics__wrapper">
+                    <span class="statistics__cinema"></span>
+                    <span class="statistics__text">مکان‌های سینما</span>
+                </div>
+                <div class="statistics__wrapper">
+                    <span class="statistics__happy">
+                        + 100M
+                    </span>
+                    <span class="statistics__text">رضایت مشتریان</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="now-in-cinema sections mt-section container">
+        <h3 class="now-in-cinema__title">هم اکنون در سینما</h3>
+        <div class="now-in-cinema__description">
+            <span class="now-in-cinema__description-text">جدیدترین فیلم‌هایی که اکنون در سینماها در حال پخش هستند را کشف
+                کنید - بلیط‌های خود را همین امروز رزرو کنید!</span>
+            <a href="pages/all-movies.html" class="now-in-cinema__description-more"><span>همه</span>
+                <svg style="transform: rotate(180deg);">
+                    <use href="#arrow-left2"></use>
+                </svg>
+            </a>
+        </div>
+        <div class="now-in-cinema__boxes">
+        </div>
+    </section>
+
+    <section class="top-movie-week sections mt-section container">
+        <h3 class="top-movie-week__title">10 فیلم برتر این هفته</h3>
+        <div class="top-movie-week__description">
+            <span class="top-movie-week__description-text">داغ‌های این هفته: فیلم‌های برتر و مکان‌های تماشای آنها</span>
+            <a href="" class="top-movie-week__description-more"><span>همه</span>
+                <svg style="transform: rotate(180deg);">
+                    <use href="#arrow-left2"></use>
+                </svg>
+            </a>
+        </div>
+        <div class="top-movie-week__boxes">
+        </div>
+    </section>
+
+    <section class="hero mt-section container">
+        <div class="hero__wrapper">
+            <div class="hero__right">
+                <span class="hero__title">
+                    بلیط فیلم‌های مورد علاقه‌تان را آنلاین رزرو کنید
+                </span>
+                <span class="hero__text">
+                    نگاهی اجمالی به محبوب‌ترین تریلرهای فیلم‌های فعلی بیندازید و اولین نفری باشید که از داغ‌ترین
+                    فیلم‌های در حال اکران مطلع می‌شود.
+                </span>
+                <div class="hero__btn">
+                    <a href="#" class="hero__ticket">رزرو بلیط سینما</a>
+                    <a href="#" class="hero__more">بیشتر بدانید</a>
+                </div>
+            </div>
+            <div class="hero__left">
+                <img src="assets/images/hero/hero-img.png" alt="" class="hero__image">
+            </div>
+        </div>
+        <div class="hero__brand-trust">
+            <img src="assets/images/brands/Disney.webp" alt="" class="brand-trust__image">
+            <img src="assets/images/brands/IMDb.webp" alt="" class="brand-trust__image">
+            <img src="assets/images/brands/Netflix.webp" alt="" class="brand-trust__image">
+            <img src="assets/images/brands/Peime.webp" alt="" class="brand-trust__image">
+            <img src="assets/images/brands/Rotten.webp" alt="" class="brand-trust__image">
+            <img src="assets/images/brands/showmax.webp" alt="" class="brand-trust__image">
+        </div>
+    </section>
+
+    <section class="faq mt-section">
+        <span class="faq__title">سوالات پرتکرار</span>
+        <span class="faq__text">به سرعت و به راحتی پاسخ سوالات متداول خود را پیدا کنند.</span>
+        <div class="faq__questions">
+
+            <!-- ====================animation loaded top====================== -->
+
+            <div class="question">
+                <div class="question__box">
+                    <span class="question__title">تیکتور چیست؟</span>
+                    <svg class="icon-plus">
+                        <use href="#icon-plus"></use>
+                    </svg>
+                </div>
+                <p class="question__answer">Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, ratione!</p>
+            </div>
+            <div class="question">
+                <div class="question__box">
+                    <span class="question__title">آیا می‌توانم پس از رزرو بلیط، صندلی انتخابی‌ام را تغییر دهم؟</span>
+                    <svg class="icon-plus">
+                        <use href="#icon-plus"></use>
+                    </svg>
+                </div>
+                <p class="question__answer">Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, ratione!</p>
+            </div>
+            <div class="question">
+                <div class="question__box">
+                    <span class="question__title">آیا اطلاعات پرداخت من نزد تیکتور امن است؟</span>
+                    <svg class="icon-plus">
+                        <use href="#icon-plus"></use>
+                    </svg>
+                </div>
+                <p class="question__answer">Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, ratione!</p>
+            </div>
+            <div class="question">
+                <div class="question__box">
+                    <span class="question__title">اگر در رزرو بلیط از طریق اپلیکیشن مشکل داشتم، چه کار کنم؟</span>
+                    <svg class="icon-plus">
+                        <use href="#icon-plus"></use>
+                    </svg>
+                </div>
+                <p class="question__answer">Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, ratione!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta mt-section container">
+        <span class="cta__title">آماده‌ی تماشا و رزرو فیلم هستید؟</span>
+        <span class="cta__text">در خبرنامه ما مشترک شوید. برای ایجاد یا شروع مجدد عضویت، ایمیل خود را وارد کنید.</span>
+        <form class="cta__input-email">
+            <input type="submit" class="cta__input-send" value="ثبت نام">
+            <div class="wrapper-email-box">
+                <div class="wrapper-input-email">
+                    <input type="text" class="cta__email">
+                    <span class="email__placeholder">
+                        <svg class="icon-massage">
+                            <use href="#icon-massage"></use>
+                        </svg>
+                        <span class="placeholder__text">ایمیل</span>
+                    </span>
+                </div>
+                <p class="cta__message"></p>
+            </div>
+        </form>
+    </section>
+
+    <footer id="footer"></footer>
+
+    <script src="/src/pages/home.js" type="module"></script>
+    <script src="/src/app.js" type="module"></script>
+    <script src="/src/shared/components/modal.js" type="module"></script>
+</body>
+
+</html>
