@@ -4,7 +4,7 @@ export async function checkAuth() {
 
 
     if (!token) {
-        window.location.href = '/pages/signin-signup.html';
+        window.location.href = '/frontend/pages/signin-signup.html';
         return;
     }
 
@@ -23,6 +23,6 @@ export async function checkAuth() {
         console.log(data.data);
     } catch (err) {
         localStorage.removeItem('accessToken');
-        window.location.href = '/index.html';
+        window.location.href = '/frontend/index.html';
     }
 }

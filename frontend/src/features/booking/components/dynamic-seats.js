@@ -88,9 +88,7 @@ async function handleReservedSeats() {
 
 function handleStyleSeat(seat) {
   const countSeats = Math.max(...seat.map((seat) => seat.seat_number));
-
   seatsCinema.style.gridTemplateColumns = `repeat(${countSeats}, 1fr)`;
-  seatsCinema.style.gridTemplateRows = `repeat(${countSeats}, 1fr)`;
 }
 
 async function handlerSeats(seat) {

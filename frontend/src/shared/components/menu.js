@@ -11,7 +11,7 @@ export function renderMenu() {
             </span>
         </a>
         <!--movie-->
-        <a href="/pages/all-movies.html" class="menu-mobile__link">
+        <a href="/frontend/pages/all-movies.html" class="menu-mobile__link">
             <svg class="icons-menu-mobile">
                 <use href="#icon-movie"></use>
             </svg>
@@ -38,7 +38,7 @@ export function renderMenu() {
             </span>
         </a>
         <!--user-->
-        <a href="/pages/profile.html" class="menu-mobile__link">
+        <a href="/frontend/pages/profile.html" class="menu-mobile__link">
             <svg class="icons-menu-mobile">
                 <use href="#icon-user"></use>
             </svg>

@@ -5,7 +5,7 @@ function initBtnTicket(id) {
     getTicketBtn.addEventListener('click', () => {
 
         if (!getTokenUser()) {
-            window.location.href = '/pages/signin-signup.html';
+            window.location.href = '/frontend/pages/signin-signup.html';
             return;
         } else {
             getTicketBtn.setAttribute('href', `cinema-selection.html?id-movie=${id}`);

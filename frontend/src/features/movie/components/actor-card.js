@@ -1,6 +1,6 @@
 function createActorCard({ photo_url, name }) {
     return `<a href="#" class="actor">
-    <img src="${photo_url}" alt="" class="actor__image">
+    <img src="/frontend/${photo_url}" alt="" class="actor__image">
     <span class="actor__name">${name}</span>
     </a>`
 }

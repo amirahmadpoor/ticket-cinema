@@ -8,12 +8,12 @@ function generateMovieCard({ id, trailer_url, title, rating, genres, duration })
     return (`
     <div class="box" data-id="${id}">
         <div class="box__image">
-            <img src="${trailer_url}" alt="" class="image__movie">
+            <img src="/frontend/${trailer_url}" alt="" class="image__movie">
         </div>
 
         <div class="box__description">
             <div class="box__title-score">
-                <a href="/pages/movie-page.html?id-movie=${id}" class="box__title">
+                <a href="/frontend/pages/movie-page.html?id-movie=${id}" class="box__title">
                     ${title}
                 </a>
 

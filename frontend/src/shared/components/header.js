@@ -2,13 +2,13 @@ export function renderHeader() {
     return `
     <div class="header-top container">
         <div class="header-top__right">
-            <a href="/index.html" class="header-top__logo">
-                <img src="/assets/images/logo/Vector.svg" alt="" class="vector-logo">
-                <img src="/assets/images/logo/Group.svg" alt="" class="text-logo">
+            <a href="/frontend/index.html" class="header-top__logo">
+                <img src="/frontend/assets/images/logo/Vector.svg" alt="" class="vector-logo">
+                <img src="/frontend/assets/images/logo/Group.svg" alt="" class="text-logo">
             </a>
 
             <div class="header-top__links">
-                <a href="/pages/all-movies.html" class="header-top__link">فیلم</a>
+                <a href="/frontend/pages/all-movies.html" class="header-top__link">فیلم</a>
                 <a href="#" class="header-top__link">سینما</a>
             </div>
         </div>
@@ -30,13 +30,13 @@ export function renderHeader() {
                 </div>
             </div>
 
-            <a href="/pages/signin-signup.html" class="login">
+            <a href="/frontend/pages/signin-signup.html" class="login">
                 <svg>
                     <use href="#icon-login"></use>
                 </svg>
                 <span>ورود</span>
             </a>
-            <a href="/pages/signin-signup.html" class="register">
+            <a href="/frontend/pages/signin-signup.html" class="register">
                 <svg>
                     <use href="#icon-signup"></use>
                 </svg>
@@ -45,7 +45,7 @@ export function renderHeader() {
 
             <div class="profile">
                 <div class="profile__image-wrapper">
-                    <img src="/assets/images/profile/user1.png" class="profile__image">
+                    <img src="/frontend/assets/images/profile/user1.png" class="profile__image">
                 </div>
                 <span class="profile__name"></span>
 
@@ -53,7 +53,7 @@ export function renderHeader() {
                     <div class="profile__options">
                         <ul class="list-options">
                             <li class="list-options__option">
-                                <a href="../../pages/profile.html">
+                                <a href="/frontend/pages/profile.html">
                                     <svg><use href="#icon-user"></use></svg>
                                     <span>پروفایل</span>
                                 </a>
@@ -80,8 +80,8 @@ export function renderHeader() {
     <div class="header-mobile container">
         <div class="header-mobile__wrapper">
             <div class="logo-mobile">
-                <img src="/assets/images/logo/Vector.svg" alt="" class="vector-logo">
-                <img src="/assets/images/logo/Group.svg" alt="" class="text-logo">
+                <img src="/frontend/assets/images/logo/Vector.svg" alt="" class="vector-logo">
+                <img src="/frontend/assets/images/logo/Group.svg" alt="" class="text-logo">
             </div>
         </div>
     </div>`

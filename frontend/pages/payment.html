@@ -4,20 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/styles/base/reset.css">
-    <link rel="stylesheet" href="/styles/base/variables.css">
-    <link rel="stylesheet" href="/styles/base/font.css">
-    <link rel="stylesheet" href="/styles/base/style-default.css">
-    <link rel="stylesheet" href="/src/shared/styles/header.css">
-    <link rel="stylesheet" href="/src/features/search/styles/result.css">
-    <link rel="stylesheet" href="/src/shared/styles/navScroll.css">
-    <link rel="stylesheet" href="/styles/pages/payments.css">
-    <link rel="stylesheet" href="/styles/components/info-movie-reservation.css">
-    <link rel="stylesheet" href="/src/shared/styles/step-reservation.css">
-    <link rel="stylesheet" href="/styles/components/info-reserve.css">
-    <link rel="stylesheet" href="/src/shared/styles/footer.css">
-    <link rel="shortcut icon" href="/assets/images/logo/Vector.svg" type="svg">
-    <script src="/src/utils/helpers/icons.js"></script>
+    <link rel="stylesheet" href="/frontend/styles/base/reset.css">
+    <link rel="stylesheet" href="/frontend/styles/base/variables.css">
+    <link rel="stylesheet" href="/frontend/styles/base/font.css">
+    <link rel="stylesheet" href="/frontend/styles/base/style-default.css">
+    <link rel="stylesheet" href="/frontend/src/shared/styles/header.css">
+    <link rel="stylesheet" href="/frontend/src/features/search/styles/result.css">
+    <link rel="stylesheet" href="/frontend/src/shared/styles/navScroll.css">
+    <link rel="stylesheet" href="/frontend/styles/pages/payments.css">
+    <link rel="stylesheet" href="/frontend/styles/components/info-movie-reservation.css">
+    <link rel="stylesheet" href="/frontend/src/shared/styles/step-reservation.css">
+    <link rel="stylesheet" href="/frontend/styles/components/info-reserve.css">
+    <link rel="stylesheet" href="/frontend/src/shared/styles/footer.css">
+    <link rel="shortcut icon" href="/frontend/assets/images/logo/Vector.svg" type="svg">
+    <script src="/frontend/src/utils/helpers/icons.js"></script>
     <title>پرداخت</title>
 </head>
 
@@ -68,55 +68,7 @@
         </div>
 
         <div class="payment-ticket-selection">
-            <section class="info-ticket">
-                <div class="info-movie">
-                    <h2 class="info-movie__title"></h2>
-                    <div class="info-movie__time-score">
-                        <span class="info-movie__time"></span>
-                        <div class="info-movie__score">
-                            <span class="info-movie__score-number"></span>
-                            <svg>
-                                <use href="#icon-star"></use>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="info-movie__image">
-                        <img src="" alt="" class="image-poster">
-                    </div>
-                </div>
-
-                <div class="info-cinema">
-                    <div class="info-ticket__cinema">
-                        <span class="cinema-name"></span>
-                        <a href="#" class="cinema-address"></a>
-                    </div>
-                </div>
-
-                <div class="info-reserve">
-                    <div class="info-reserve__wrapper">
-                        <div class="info-date">
-                            <div class="date">
-                                <span class="date__title">
-                                    <svg class="icon-calendar">
-                                        <use href="#icon-calendar"></use>
-                                    </svg>
-                                    <span>تاریخ</span>
-                                </span>
-                                <span class="date__info"></span>
-                            </div>
-                            <div class="time">
-                                <span class="time__title">
-                                    <svg class="icon-clock">
-                                        <use href="#icon-clock2"></use>
-                                    </svg>
-                                    <span>ساعت</span>
-                                </span>
-                                <span class="time__info"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <div id="info-ticket-container"></div>
 
 
             <section class="payment__wrapper">
@@ -204,8 +156,8 @@
 
     <footer id="footer"></footer>
 
-    <script type="module" src="/src/pages/payments.js"></script>
-    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="/frontend/src/pages/payments.js"></script>
+    <script type="module" src="/frontend/src/app.js"></script>
 
 </body>
 

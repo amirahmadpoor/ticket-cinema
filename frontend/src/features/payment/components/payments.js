@@ -7,6 +7,7 @@ import { getReservationByIdController } from "../../booking/controllers/reservat
 import initReadInfo from "../../movie/components/movie-info.js";
 import { getReservationByIdService } from "../../booking/services/reservation.service.js";
 import { getShowTimesIdService } from "../../booking/services/showtimes.service.js";
+import { mountInfoTicket } from "../../booking/components/info-ticket.js";
 import { convertDateToPersian } from "../../../utils/helpers/convert-time.js";
 import { handleToastBox } from "../../../utils/helpers/show-toast.js";
 
@@ -33,6 +34,7 @@ const timerExpiresAt = (expiresAt) => {
 };
 
 const initPaymentsPage = async (reservationId) => {
+  mountInfoTicket();
   const btnSubmitPayment = document.querySelector(".payment__submit-btn");
   const seatsNumber = document.querySelector(".payment__seats-number");
   const totalPrice = document.querySelector(".payment__total-price");
@@ -57,6 +59,7 @@ const initPaymentsPage = async (reservationId) => {
   initReadInfo({
     ...infoMovie,
     ...infoCinema,
+    ...infoShowTime,
   });
 
   const requests = [reservationDetails, reservationSeats, showtimeId];
