@@ -115,13 +115,21 @@ async function handlerSeats(seat) {
 
       btnReserve.disabled = true;
 
-      const response = await reservationController(getSeatsSelected());
+      try {
+        const response = await reservationController(getSeatsSelected());
 
-      if (!response.success) {
+        if (!response?.success) {
+          btnReserve.disabled = false;
+          handleToastBox("خطا در رزرو");
+          return;
+        }
+
+        location.href = `payment.html?id-movie=${movieId}&id-cinema=${cinemaId}&id-reservation=${response.data.id}`;
+      } catch (err) {
+        btnReserve.disabled = false;
         handleToastBox("خطا در رزرو");
-        return;
+        console.error(err);
       }
-      location.href = `payment.html?id-movie=${movieId}&id-cinema=${cinemaId}&id-reservation=${response.data.id}`;
     });
   } catch (err) {
     handleToastBox("خطا در دریافت اطلاعات صندلی‌ها");

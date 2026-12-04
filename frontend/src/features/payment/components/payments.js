@@ -10,6 +10,9 @@ import { getShowTimesIdService } from "../../booking/services/showtimes.service.
 import { mountInfoTicket } from "../../booking/components/info-ticket.js";
 import { convertDateToPersian } from "../../../utils/helpers/convert-time.js";
 import { handleToastBox } from "../../../utils/helpers/show-toast.js";
+import { paymentValidation } from "../../../validation/payment-validation.js";
+import { getIdReservation } from "../../../utils/helpers/getIDReservation.js";
+import createPayment from "../controllers/payments.controller.js";
 
 const timerExpiresAt = (expiresAt) => {
   const paymentTimer = document.querySelector(".payment__timer span");
@@ -17,6 +20,11 @@ const timerExpiresAt = (expiresAt) => {
   const updateTimer = (expiresAt) => {
     const now = Date.now();
     const remaining = new Date(expiresAt) - now;
+
+    if (remaining <= 0) {
+      paymentTimer.textContent = "00:00";
+      return;
+    }
 
     const minutes = Math.floor((remaining / (1000 * 60)) % 60);
     const seconds = Math.floor((remaining / 1000) % 60);
@@ -26,7 +34,7 @@ const timerExpiresAt = (expiresAt) => {
 
   const timer = setInterval(() => {
     if (new Date(expiresAt) <= Date.now()) {
-      paymentTimer.innerHTML = "زمان پرداخت به پایان رسید.";
+      paymentTimer.textContent = "00:00";
       clearInterval(timer);
     }
     updateTimer(expiresAt);
@@ -91,7 +99,28 @@ const initPaymentsPage = async (reservationId) => {
 
   timerExpiresAt(expiresAt);
 
-  btnSubmitPayment.addEventListener("click", () => {
+  btnSubmitPayment.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    btnSubmitPayment.disabled = true;
+
+    const isPaymentValid = paymentValidation();
+
+    if (!isPaymentValid) {
+      btnSubmitPayment.disabled = false;
+      return;
+    }
+
+    const response = await createPayment({
+      reservation_id: Number(getIdReservation()),
+    });
+
+    if (!response?.success) {
+      btnSubmitPayment.disabled = false;
+      handleToastBox("پرداخت انجام نشد");
+      return;
+    }
+
     location.href = `ticket.html?id-movie=${movieId}&id-cinema=${cinemaId}&id-reservation=${reservationId}`;
   });
 };

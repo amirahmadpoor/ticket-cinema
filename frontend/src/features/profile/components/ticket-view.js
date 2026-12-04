@@ -8,8 +8,8 @@ const renderTicketCard = (data) => {
         <article class="ticket-card hidden-elems-top">
             <div class="ticket-card__poster">
                 <img class="ticket-card__poster-image" 
-                     src="${data.trailer}" 
-                     alt="${data.movie_title}">
+                     src="/frontend/${data.trailer}" 
+                     alt="/frontend/${data.movie_title}">
             </div>
 
             <div class="ticket-card__content">

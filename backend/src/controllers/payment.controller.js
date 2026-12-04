@@ -1,5 +1,6 @@
 const db = require('../config/database');
 const ApiResponse = require('../utils/response');
+const expirePendingReservations = require('../utils/expirePendingReservations');
 
 // ایجاد پرداخت جدید (نمایشی - همیشه موفق)
 const createPayment = async (req, res, next) => {
@@ -10,18 +11,53 @@ const createPayment = async (req, res, next) => {
     const {reservation_id} = req.body;
     const user_id = req.user.id;
 
-    // بررسی وجود رزرو
-    const [reservations] = await connection.query(
-      'SELECT id, user_id, total_price, status, payment_status FROM reservations WHERE id = ?',
+    // Lock the showtime first, matching reservation creation and expiry cleanup
+    // so a payment cannot race with releasing an expired reservation.
+    const [reservationShowtimes] = await connection.query(
+      'SELECT showtime_id FROM reservations WHERE id = ?',
       [reservation_id]
     );
 
-    if (reservations.length === 0) {
+    if (reservationShowtimes.length === 0) {
       await connection.rollback();
       return ApiResponse.notFound(res, 'Reservation not found');
     }
 
+    const showtimeId = reservationShowtimes[0].showtime_id;
+    const [showtimes] = await connection.query(
+      'SELECT id FROM showtimes WHERE id = ? FOR UPDATE',
+      [showtimeId]
+    );
+
+    if (showtimes.length === 0) {
+      await connection.rollback();
+      return ApiResponse.notFound(res, 'Reservation not found');
+    }
+
+    await expirePendingReservations(connection, showtimeId);
+
+    // Re-check the reservation after cleanup while holding its row lock.
+    const [reservations] = await connection.query(
+      `SELECT id, user_id, total_price, status, payment_status,
+              (expires_at <= NOW()) AS is_expired
+       FROM reservations
+       WHERE id = ?
+       FOR UPDATE`,
+      [reservation_id]
+    );
+
+    if (reservations.length === 0) {
+      await connection.commit();
+      return ApiResponse.notFound(res, 'Reservation not found or expired');
+    }
+
     const reservation = reservations[0];
+
+    if (reservation.status === 'pending' && reservation.is_expired) {
+      await expirePendingReservations(connection, showtimeId);
+      await connection.commit();
+      return ApiResponse.error(res, 'Cannot pay for an expired reservation', 400);
+    }
 
     // بررسی مالکیت رزرو
     if (reservation.user_id !== user_id) {

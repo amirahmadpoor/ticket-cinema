@@ -1,6 +1,7 @@
 // controllers/reservationSeat.controller.js
 const db = require("../config/database");
 const ApiResponse = require("../utils/response");
+const expirePendingReservations = require("../utils/expirePendingReservations");
 
 // Get all seats for a specific reservation
 const getReservationSeats = async (req, res, next) => {
@@ -39,17 +40,24 @@ const getReservationSeats = async (req, res, next) => {
 
 // Get available seats for a specific showtime (مهم‌ترین تابع برای فرانت)
 const getAvailableSeatsForShowtime = async (req, res, next) => {
+  let connection;
+
   try {
     const { showtimeId } = req.params;
+    connection = await db.getConnection();
+    await connection.beginTransaction();
 
-    const [showtime] = await db.query(
-      "SELECT cinema_id FROM showtimes WHERE id = ?",
+    const [showtime] = await connection.query(
+      "SELECT cinema_id FROM showtimes WHERE id = ? FOR UPDATE",
       [showtimeId],
     );
 
     if (showtime.length === 0) {
+      await connection.rollback();
       return ApiResponse.notFound(res, "Showtime not found");
     }
+
+    await expirePendingReservations(connection, showtimeId);
 
     const cinemaId = showtime[0].cinema_id;
 
@@ -73,7 +81,9 @@ const getAvailableSeatsForShowtime = async (req, res, next) => {
       ORDER BY cs.row_label, cs.seat_number
     `;
 
-    const [seats] = await db.query(query, [showtimeId, cinemaId]);
+    const [seats] = await connection.query(query, [showtimeId, cinemaId]);
+
+    await connection.commit();
 
     return ApiResponse.success(
       res,
@@ -81,7 +91,10 @@ const getAvailableSeatsForShowtime = async (req, res, next) => {
       "Available seats retrieved successfully",
     );
   } catch (error) {
+    if (connection) await connection.rollback();
     next(error);
+  } finally {
+    if (connection) connection.release();
   }
 };
 
@@ -148,13 +161,20 @@ const addSeatsToReservation = async (
   if (invalidSeats.length > 0)
     throw new Error("Some seats do not belong to this cinema");
 
-  const [alreadyReserved] = await connection.query(
-    `SELECT rs.cinema_seat_id FROM reservation_seats rs
-     INNER JOIN reservations r ON rs.reservation_id = r.id
-     WHERE rs.cinema_seat_id IN (${placeholders})
-       AND r.showtime_id = ? AND r.status NOT IN ('cancelled', 'expired')`,
-    [...cinemaSeatIds, showtimeId],
-  );
+const [alreadyReserved] = await connection.query(
+  `SELECT rs.cinema_seat_id
+   FROM reservation_seats rs
+   INNER JOIN reservations r ON rs.reservation_id = r.id
+   WHERE rs.cinema_seat_id IN (${placeholders})
+     AND r.showtime_id = ?
+     AND r.status NOT IN ('cancelled', 'expired')
+     AND (
+       r.status <> 'pending'
+       OR r.expires_at IS NULL
+       OR r.expires_at > NOW()
+     )`,
+  [...cinemaSeatIds, showtimeId],
+);
 
   if (alreadyReserved.length > 0)
     throw new Error("One or more seats are already reserved");

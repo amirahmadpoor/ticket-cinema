@@ -1,6 +1,7 @@
 // controllers/reservation.controller.js
 const db = require("../config/database");
 const ApiResponse = require("../utils/response");
+const expirePendingReservations = require("../utils/expirePendingReservations");
 // const crypto = require('crypto');
 const { addSeatsToReservation } = require("./reservationSeat.controller");
 
@@ -161,7 +162,16 @@ const createReservation = async (req, res, next) => {
       return ApiResponse.error(res, `سانس با id=${showtime_id} یافت نشد`, 404);
     }
 
-    const showtime = showtimes[0];
+    // Release seats/capacity from expired pending reservations before checking
+    // capacity or attempting to reserve the selected seats.
+    await expirePendingReservations(connection, showtime_id);
+
+    // Cleanup may have restored capacity, so use the updated value.
+    const [updatedShowtimes] = await connection.query(
+      "SELECT available_seats, price FROM showtimes WHERE id = ?",
+      [showtime_id],
+    );
+    const showtime = updatedShowtimes[0];
     console.log("[CREATE RESERVATION] Showtime found:", showtime);
 
     if (showtime.available_seats < seat_ids.length) {

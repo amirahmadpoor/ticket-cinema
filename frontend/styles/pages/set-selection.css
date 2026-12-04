@@ -130,8 +130,16 @@
 
 .state-seats__add-cart {
     background-color: var(--color-primary);
-    color:var(--bg-black);
+    color: var(--bg-black);
     margin-bottom: 8px;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.state-seats__add-cart:disabled {
+    background-color: var(--text-secondary);
+    cursor: not-allowed;
 }
 
 .state-seats__btn-cancel {

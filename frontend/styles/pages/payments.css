@@ -136,6 +136,11 @@
   cursor: pointer;
 }
 
+.payment__submit-btn:disabled {
+  background-color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
 .payment__timer {
   display: flex;
   align-items: center;

@@ -97,8 +97,8 @@
                                         ماه انقضا
                                     </label>
                                     <div class="payment__input-wrapper">
-                                        <input id="expiry-month" class="payment__input" type="number" maxlength="2"
-                                            placeholder="05">
+                                        <input id="expiry-month" class="payment__input" type="text" inputmode="numeric"
+                                            maxlength="2" placeholder="05" pattern="0[1-9]|1[0-2]" required>
                                     </div>
                                     <p class="message-validate"></p>
                                 </div>
@@ -107,8 +107,8 @@
                                         سال انقضا
                                     </label>
                                     <div class="payment__input-wrapper">
-                                        <input id="expiry-year" class="payment__input" type="number" maxlength="2"
-                                            placeholder="05">
+                                        <input id="expiry-year" class="payment__input" type="text" inputmode="numeric"
+                                            maxlength="2" placeholder="05" required>
                                     </div>
                                     <p class="message-validate"></p>
                                 </div>
@@ -118,7 +118,8 @@
                                     CVV2
                                 </label>
                                 <div class="payment__input-wrapper">
-                                    <input id="card-cvv2" class="payment__input" type="password" maxlength="4" placeholder="1234">
+                                    <input id="card-cvv2" class="payment__input" type="password" maxlength="4"
+                                        placeholder="1234" required>
                                 </div>
                                 <p class="message-validate"></p>
                             </div>
